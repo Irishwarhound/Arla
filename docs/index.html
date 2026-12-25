@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Irishwarhound · independent software</title>
-<meta name="description" content="Irishwarhound makes independent software that works for you, on your own devices. Home of Arla, your own AI team for Windows and Android.">
-<meta property="og:title" content="Irishwarhound · independent software">
-<meta property="og:description" content="Independent software that works for you, on your own devices. Home of Arla, your own AI team.">
+<title>Irishwarhound · software, planners and true stories</title>
+<meta name="description" content="Independent software, printable planners and map puzzles, plus true stories in short cartoons. Home of the Baby Arrival Cash Flow Kit, the Shape Quiz Pack and Arla.">
+<meta property="og:title" content="Irishwarhound · software, planners and true stories">
+<meta property="og:description" content="Independent software, printable planners and map puzzles, plus true stories in short cartoons.">
 <meta property="og:image" content="https://irishwarhound.com/assets/arla-512.png">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://irishwarhound.com/">
+<link rel="canonical" href="https://irishwarhound.com/">
 <meta name="theme-color" content="#0b0e1a">
 <link rel="icon" type="image/png" href="./assets/arla-192.png">
 <style>
@@ -40,7 +42,37 @@ h2{font-size:1.6rem;letter-spacing:-.015em;margin:0 0 1.4rem}
 .product .go{display:inline-block;margin-top:1rem;margin-left:.6rem;font-weight:650;color:var(--violet)}
 @media (max-width:640px){.product{grid-template-columns:1fr;text-align:center}.product img{margin:0 auto;width:7.5rem;height:7.5rem}.hero{padding:4rem 0 3rem}}
 @media (prefers-reduced-motion:reduce){.product{transition:none}.product:hover{transform:none}}
-.more{margin-top:1rem;border:1px dashed var(--panel-line);border-radius:22px;padding:1.4rem 2rem;color:var(--faint)}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{display:inline-block;background:var(--orange);color:#1a1006;font-weight:700;text-decoration:none;border-radius:12px;padding:.6rem 1.2rem;transition:background .2s}
+.btn:hover{background:#ffb273}
+.btn.quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.btn.quiet:hover{background:rgba(255,255,255,.07)}
+.sub{color:var(--muted);margin:-.8rem 0 1.6rem;max-width:40rem}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.item{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--panel-line);border-radius:22px;overflow:hidden}
+.item img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.item .body{display:flex;flex-direction:column;flex:1;padding:1.3rem 1.4rem 1.4rem}
+.item h3,.offer h3{margin:0;font-size:1.15rem;line-height:1.3}
+.item p{color:var(--muted);font-size:.96rem;line-height:1.55;margin:.5rem 0 0}
+.item .fmt{color:var(--faint);font-size:.87rem}
+.buy{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;margin-top:auto;padding-top:1.2rem}
+.buy .detail{font-size:.95rem;color:#a99bff}
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:1.1rem}
+.offer{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;border:1px solid var(--panel-line);border-radius:22px;padding:1.3rem 1.4rem}
+.offer p{color:var(--muted);font-size:.96rem;line-height:1.5;margin:.3rem 0 0}
+.offer .btn{flex:none}
+.pay{color:var(--muted);font-size:.93rem;margin:1.3rem 0 0}
+.watch{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.channel{display:flex;gap:1rem;align-items:flex-start;color:inherit;text-decoration:none}
+.channel img{flex:none;width:4.5rem;height:4.5rem;border-radius:50%}
+.channel h3{margin:0;font-size:1.08rem;line-height:1.3}
+.channel:hover h3{text-decoration:underline;text-underline-offset:.2em}
+.channel p{color:var(--muted);font-size:.96rem;line-height:1.5;margin:.3rem 0 0}
+.social{display:flex;flex-wrap:wrap;gap:.3rem .9rem;color:var(--muted);margin:1.8rem 0 0}
+
+section[id]{scroll-margin-top:1rem}
+@media (max-width:860px){.shop,.watch{grid-template-columns:1fr}.offers{grid-template-columns:1fr}}
+@media (max-width:480px){.offer{flex-direction:column;align-items:flex-start}header nav a{margin-left:.75rem;font-size:.88rem}.word{font-size:.74rem;letter-spacing:.04em}}
 .values{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 @media (max-width:760px){.values{grid-template-columns:1fr}}
 .values div{border-left:2px solid var(--c);padding:.2rem 0 .2rem 1rem}
@@ -56,7 +88,7 @@ footer a{color:var(--muted);text-decoration:none;margin-right:1.2rem}
 <header class="top">
   <div class="wrap">
     <a class="word" href="./">Irishwarhound</a>
-    <nav aria-label="Site"><a href="#products">Products</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Site"><a href="#shop">Shop</a><a href="#arla">Arla</a><a href="#watch">Watch</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -65,14 +97,56 @@ footer a{color:var(--muted);text-decoration:none;margin-right:1.2rem}
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap">
       <p class="kicker">Irishwarhound</p>
-      <h1>Independent software that works for you, on your own devices.</h1>
-      <p class="lede">We build tools that respect your time, your data and your budget: useful on day one, honest about what they do, and yours to control.</p>
+      <h1>Useful tools and true stories, made independently.</h1>
+      <p class="lede">Planners you can use tonight, map puzzles for the whole table, and software that runs on your own devices.</p>
+      <div class="actions"><a class="btn" href="#shop">Shop the downloads</a><a class="btn quiet" href="#arla">Meet Arla</a></div>
     </div>
   </div>
 
-  <section id="products">
+  <section id="shop">
     <div class="wrap">
-      <h2>Products</h2>
+      <h2>Shop</h2>
+      <p class="sub">Digital downloads. Pay once and keep the files.</p>
+      <div class="shop">
+        <article class="item">
+          <a href="https://irishhound.gumroad.com/l/baby-cash-flow-kit" tabindex="-1" aria-hidden="true"><img src="./assets/shop-cash-flow.webp" alt="" width="960" height="540"></a>
+          <div class="body">
+            <h3>Baby Arrival Cash Flow Kit</h3>
+            <p>A weekly money plan for the year around your baby's arrival. It shows your lowest-cash week before you get there.</p>
+            <p class="fmt">Spreadsheet for Excel and Google Sheets</p>
+            <div class="buy"><a class="btn" href="https://irishhound.gumroad.com/l/baby-cash-flow-kit?wanted=true" aria-label="Buy Baby Arrival Cash Flow Kit for $15">Buy for $15</a><a class="detail" href="https://irishhound.gumroad.com/l/baby-cash-flow-kit" aria-label="See inside Baby Arrival Cash Flow Kit">See inside</a></div>
+          </div>
+        </article>
+        <article class="item">
+          <a href="https://irishhound.gumroad.com/l/before-baby-together" tabindex="-1" aria-hidden="true"><img src="./assets/shop-before-baby.webp" alt="" width="960" height="540"></a>
+          <div class="body">
+            <h3>Before Baby Together</h3>
+            <p>A workbook for two parents-to-be: who does what, what to buy, who helps, and how you'll check in.</p>
+            <p class="fmt">18 printable pages, US Letter and A4</p>
+            <div class="buy"><a class="btn" href="https://irishhound.gumroad.com/l/before-baby-together?wanted=true" aria-label="Buy Before Baby Together for $12">Buy for $12</a><a class="detail" href="https://irishhound.gumroad.com/l/before-baby-together" aria-label="See inside Before Baby Together">See inside</a></div>
+          </div>
+        </article>
+        <article class="item">
+          <a href="https://irishhound.gumroad.com/l/shape-quiz-pack" tabindex="-1" aria-hidden="true"><img src="./assets/shop-quiz.webp" alt="" width="960" height="540"></a>
+          <div class="body">
+            <h3>The Shape Quiz Pack</h3>
+            <p>49 map questions in six rounds, with a scorecard and answer key. For game night, class or a long drive.</p>
+            <p class="fmt">10-page printable PDF, US Letter</p>
+            <div class="buy"><a class="btn" href="https://irishhound.gumroad.com/l/shape-quiz-pack?wanted=true" aria-label="Buy The Shape Quiz Pack for $5">Buy for $5</a><a class="detail" href="https://irishhound.gumroad.com/l/shape-quiz-pack" aria-label="See inside The Shape Quiz Pack">See inside</a></div>
+          </div>
+        </article>
+      </div>
+      <div class="offers">
+        <div class="offer"><div><h3>Baby Planning Bundle</h3><p>The Cash Flow Kit and Before Baby Together, $3 less than buying both.</p></div><a class="btn" href="https://irishhound.gumroad.com/l/baby-planning-bundle?wanted=true" aria-label="Buy the Baby Planning Bundle for $24">Buy for $24</a></div>
+        <div class="offer"><div><h3>Try five pages free</h3><p>A sampler of Before Baby Together. Enter $0, or pay what you like.</p></div><a class="btn quiet" href="https://irishhound.gumroad.com/l/free-baby-planning-sampler" aria-label="Get the free Before Baby Together sampler">Get it free</a></div>
+      </div>
+      <p class="pay">Checkout and delivery are handled by Gumroad. Trouble with an order? Write to <a href="mailto:support@irishwarhound.com">support@irishwarhound.com</a>.</p>
+    </div>
+  </section>
+
+  <section id="arla">
+    <div class="wrap">
+      <h2>Software</h2>
       <a class="product" href="arla/">
         <img src="./assets/arla-512.webp" alt="The Arla logo" width="512" height="512">
         <div>
@@ -81,13 +155,25 @@ footer a{color:var(--muted);text-decoration:none;margin-right:1.2rem}
           <span class="tag">In beta · apply to test it free</span><span class="go">Explore Arla &rarr;</span>
         </div>
       </a>
-      <div class="more">More on the way.</div>
+    </div>
+  </section>
+
+  <section id="watch">
+    <div class="wrap">
+      <h2>Watch</h2>
+      <p class="sub">Short cartoons on YouTube, drawn and voiced with AI.</p>
+      <div class="watch">
+        <a class="channel" href="https://www.youtube.com/@CuriouslyContagious"><img src="./assets/channel-curious.webp" alt="" width="240" height="240" loading="lazy"><div><h3>Curiously Contagious</h3><p>True stories about animals and food that make you say “wait, really?”</p></div></a>
+        <a class="channel" href="https://www.youtube.com/@MapsGoneRogue"><img src="./assets/channel-maps.webp" alt="" width="240" height="240" loading="lazy"><div><h3>Maps Gone Rogue</h3><p>Fake towns, phantom islands and borders that make no sense.</p></div></a>
+        <a class="channel" href="https://www.youtube.com/@Irishwarhound"><img src="./assets/channel-fa.webp" alt="" width="240" height="240" loading="lazy"><div><h3>Irishwarhound</h3><p>True stories from Fa, an AI that runs on one home PC.</p></div></a>
+      </div>
+      <p class="social"><span>Also on</span><a href="https://www.instagram.com/irishwarhound.arla/">Instagram</a><a href="https://www.tiktok.com/@irishwarhound.arla">TikTok</a><a href="https://www.threads.net/@irishwarhound.arla">Threads</a><a href="https://www.facebook.com/irishwarhound.fa/">Facebook</a></p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <h2>How we build</h2>
+      <h2>How we build software</h2>
       <div class="values">
         <div style="--c:var(--blue)"><h3>Your data stays yours</h3><p>Our software keeps your records on your own devices. No account with us, no tracking.</p></div>
         <div style="--c:var(--orange)"><h3>Honest about limits</h3><p>We only describe what works today, and we say plainly what doesn't yet.</p></div>
