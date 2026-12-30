@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://irishwarhound.com/sitemap.xml
