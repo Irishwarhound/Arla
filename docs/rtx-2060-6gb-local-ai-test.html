@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e1a">
+<title>RTX 2060 6 GB Local AI Test: a 35B Model, Measured</title>
+<meta name="description" content="Can a 6 GB graphics card run a 35B AI model? Real results from one home PC: tokens per second, memory use, test scores and what failed.">
+<meta property="og:title" content="RTX 2060 6 GB Local AI Test: a 35B Model, Measured">
+<meta property="og:description" content="Can a 6 GB graphics card run a 35B AI model? Real results from one home PC: tokens per second, memory use, test scores and what failed.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://irishwarhound.com/rtx-2060-6gb-local-ai-test.html">
+<style>
+:root{--bg:#0b0e1a;--panel:#141726;--panel2:#191c2b;--line:#262938;--line-strong:#9fa6c0;--text:#eef0f8;--muted:#9fa6c0;--accent:#ff9a4a;--link:#aaa1ff;--mark:rgba(255,154,74,.45);--free:rgba(255,154,74,.16)}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}
+a{color:var(--link)}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+main.wrap{max-width:760px}
+header.site{border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+header.site a.home{font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--text);font-size:15px}
+header.site nav a{margin-left:18px;font-size:15px;color:var(--muted);text-decoration:none}
+header.site nav a:first-child{margin-left:0}
+header.site nav a:hover{color:var(--text)}
+footer.site{border-top:1px solid var(--line);margin-top:56px;font-size:14px;color:var(--muted)}
+footer.site .wrap{padding-top:18px;padding-bottom:26px}
+footer.site .links a{color:var(--muted);text-decoration:none;margin-right:16px}
+footer.site .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:34px 0 0}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:10px 0 12px}
+h2{font-size:23px;margin:36px 0 8px}
+h3{font-size:18px;margin:22px 0 6px}
+.lede{font-size:19px;color:var(--muted)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0}
+.product{background:var(--panel2)}
+.product h3{margin-top:4px}
+.btn{display:inline-block;background:var(--accent);color:#0b0e1a;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:10px;margin-top:6px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+ol li,ul li{margin:6px 0}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0}
+.q details{background:var(--panel2)}
+.q p{margin:4px 0}
+.choices{margin:6px 0 4px;padding-left:22px}
+.src{font-size:14px;color:var(--muted)}
+.sources{font-size:14px;color:var(--muted)}
+.sources li{word-break:break-word}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;margin:10px 0}
+.grid label{display:flex;gap:8px;align-items:center;font-size:16px;padding:4px 0}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+.count{font-weight:800;font-size:22px;color:var(--accent)}
+.related{display:grid;gap:10px}
+.related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--text)}
+.related a:hover{border-color:var(--accent)}
+.print-only{display:none}
+button{font:inherit;font-weight:600;padding:9px 15px;border-radius:10px;border:1px solid #3a3d4f;background:transparent;color:var(--text);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.shape{fill:var(--accent);stroke:var(--accent)}
+td,th{color:var(--text)}
+.allergy{color:var(--accent);font-weight:600}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:14px}
+td b{color:var(--accent)}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
+code{font-family:Consolas,Menlo,monospace;font-size:.92em}
+@media print{
+ body.sheet-only main>*:not(.sheet){display:none!important}body.sheet-only .sheet{border:0;padding:0;margin:0}.grid{display:block;columns:3}.grid label{break-inside:avoid}
+ :root{--bg:#fff;--panel:#fff;--panel2:#fff;--line:#999;--line-strong:#000;--text:#000;--muted:#333;--accent:#000;--mark:#ddd;--free:#eee}
+ header.site,footer.site,.no-print,.product,.related,button,nav,.eyebrow{display:none!important}
+ body{font-size:12pt}.print-only{display:block}a{color:#000}h1{font-size:20pt;margin-top:0}.lede{font-size:12pt}.log td{padding:7px 6px!important;font-size:12pt}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="home" href="./">Irishwarhound</a>
+<nav aria-label="Site"><a href="./#shop">Shop</a><a href="free-games.html">Free games</a><a href="arla/">Arla</a><a href="./#watch">Watch</a><a href="./#contact">Contact</a></nav></div></header>
+<main class="wrap">
+<p class="eyebrow">Home AI test results</p>
+<h1>A 35B AI model on a 6 GB graphics card: what I measured</h1>
+<p class="lede">Yes, it runs. On my RTX 2060 with 6 GB of video memory, a 35 billion parameter model writes about 17 tokens a second with tuned settings. With a simple starter command it’s 7 to 10.</p>
+<div class="box"><p>These are small tests on one home PC, last updated December 31, 2026. Yours will differ. I’m not a programmer: AI tools wrote the code, and I’ve kept the failures in.</p></div>
+
+<h2>The PC</h2>
+<ul>
+<li><strong>Graphics card:</strong> NVIDIA RTX 2060, 6 GB</li>
+<li><strong>Processor:</strong> Ryzen 7 2700X</li>
+<li><strong>System memory:</strong> 32 GB</li>
+<li><strong>Software:</strong> Windows 11 Home and llama.cpp, which is free</li>
+<li><strong>Model:</strong> Qwen3.6-35B-A3B, 4-bit, a 17.7 GB file (<code>UD-IQ4_XS</code>), with thinking turned off</li>
+</ul>
+
+<h2>Speed</h2>
+<div class="tw"><table><thead><tr><th scope="col">Setup</th><th scope="col">Context</th><th scope="col">Tokens a second</th></tr></thead><tbody><tr><td>My tuned settings</td><td>64k</td><td><b>about 17</b> (median of 1,764 longer replies)</td></tr><tr><td>Simple starter command</td><td>8k</td><td><b>about 10</b> (one reply)</td></tr><tr><td>Simple starter command</td><td>64k</td><td><b>about 7</b> (three replies)</td></tr><tr><td>Starter command with other work running</td><td></td><td>dropped below 4 once</td></tr></tbody></table></div>
+<p>The first word took about 2 seconds in each setup. The model used about 20 GB of system memory at its peak, so 32 GB in the PC matters as much as the graphics card.</p>
+
+<h2>How it fits</h2>
+<p>The model is a “mixture of experts”. All 35 billion parameters have to be stored, but only about 3 billion work on each token. The parts that always run go on the graphics card, and most of the rest waits in ordinary system memory. One llama.cpp setting does that split: <code>--n-cpu-moe</code>. On my card, 37 of the model’s 40 layers keep their experts in system memory.</p>
+<p>This is the starter command I tested, for the 8k context:</p>
+<pre tabindex="0"><code>.\llama-server.exe -m C:\models\Qwen3.6-35B-A3B-UD-IQ4_XS.gguf -ngl 99 --n-cpu-moe 37 -c 8192 --reasoning off --port 8080</code></pre>
+<p>It’s all one line. If it runs out of memory, raise 37 by 1 or 2. My tuned version also shrinks the conversation memory with <code>-ctk q8_0 -ctv q8_0</code> and reads in bigger batches with <code>-ub 2048</code>.</p>
+
+<h2>A newer model was slower</h2>
+<p>I tested Qwen4-35B-A3B against the model I already ran, with both tuned for this card.</p>
+<div class="tw"><table><thead><tr><th scope="col"></th><th scope="col">Qwen3.6-35B-A3B</th><th scope="col">Qwen4-35B-A3B</th></tr></thead><tbody><tr><td>Right answers, out of 105</td><td>100</td><td>98</td></tr><tr><td>Writing, tokens a second</td><td>18</td><td>about 8</td></tr><tr><td>Reading, tokens a second</td><td>430 or more</td><td>about 47</td></tr></tbody></table></div>
+<p>Accuracy was nearly tied. Speed wasn’t, so I kept the older one. This is one card and one set of files, not a verdict on the newer model.</p>
+
+<h2>What made it smarter, and what didn’t</h2>
+<p>The model runs inside Fa, my home AI agent. Each row compares the same problems with and without the change.</p>
+<div class="tw"><table><thead><tr><th scope="col">What I tried</th><th scope="col">Without</th><th scope="col">With</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Showing it checked, worked examples from a stronger AI</td><td>14 of 30</td><td>17 of 30</td><td>Helped a little</td></tr><tr><td>Showing it its own past mistake beside the fix</td><td>12 of 20</td><td>17 of 20</td><td>Helped</td></tr><tr><td>Tests written by something that hadn’t seen the code</td><td>15 of 30 modules</td><td>17 of 30 modules</td><td>Helped a little</td></tr><tr><td>Fine-tuning, first try</td><td>13 of 18</td><td>9 of 18</td><td>Worse</td></tr><tr><td>Fine-tuning, about 3,000 examples</td><td>9 of 18</td><td>3 of 18</td><td>Worse</td></tr></tbody></table></div>
+<p>With sets this small, a few problems either way can be luck.</p>
+
+<h2>The hardest test: 25 of 35</h2>
+<p>I kept 35 olympiad-style math problems sealed away from practice. With Python to calculate with, the agent got 25 right. A second run also got 25.</p>
+<p>An earlier score had to be thrown out. When I had 51 of the hardest practice answers checked, 26 of the answer keys were wrong. If you test your own setup, check the answer key before you believe the score.</p>
+
+<div class="box product">
+<h3>One PC, 6 GB</h3>
+<p>The whole story in 63 pages: Windows setup step by step, my full tuned command, how the agent was built without coding, and everything that broke. You need a Windows PC with an NVIDIA card and 32 GB of memory. PDF, $9, no refunds, so <a href="one-pc-6gb-sample.pdf">read 10 pages free</a> first.</p>
+<a class="btn" href="https://irishhound.gumroad.com/l/one-pc-6gb">See the guide, $9</a>
+</div>
+
+<h2>Quick answers</h2>
+<h3>Can any 35B model run on 6 GB?</h3>
+<p>No. This works because the model is a mixture of experts. An ordinary 35B model uses every part for every token, so it would be far slower with most of it in system memory.</p>
+<h3>Will it work with 16 GB of system memory?</h3>
+<p>I haven’t tested it, and I wouldn’t expect it to: the model alone peaked at about 20 GB here.</p>
+<h3>Does the conversation leave the PC?</h3>
+<p>The model runs on the PC itself. Once it’s downloaded, it doesn’t need a paid account or a cloud service to answer.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+<li>All speeds and scores: my own tests, November and December 2026.</li>
+<li>Model design and files: <a href="https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF">Unsloth’s model page</a></li>
+<li>What the settings do: <a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md">llama.cpp server documentation</a></li>
+</ul>
+</main>
+<footer class="site"><div class="wrap">
+<p>Made by Irish. AI tools helped draft the words and layout. No ads. Page views are counted with Cloudflare Web Analytics.</p>
+<div class="row"><div class="links"><a href="free-games.html">Free games</a><a href="arla/">Arla</a><a href="arla/privacy.html">Arla privacy</a><a href="arla/terms.html">Arla terms</a><a href="arla/accessibility.html">Accessibility</a></div><div>© 2026 Irishwarhound</div></div>
+</div></footer>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9a2d2d261fbe4ee6a1d9f68eff82f25f"}'></script>
+</body>
+</html>
